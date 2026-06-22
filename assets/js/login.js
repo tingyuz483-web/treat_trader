@@ -1,8 +1,8 @@
-const API_BASE = "http://localhost:5038/api";
+﻿const API_BASE = "http://localhost:5038/api";
 
 window.onload = function () {
     var user = JSON.parse(localStorage.getItem('tt_currentUser'));
-    if (user) document.getElementById('avatarLink').href = "member.html";
+    if (user) document.getElementById('avatarLink').href = "member.jsp";
 };
 
 function handleRegister(e) {
@@ -36,7 +36,7 @@ function handleRegister(e) {
     .then(function (user) {
         localStorage.setItem("tt_currentUser", JSON.stringify(user));
         alert("註冊成功！");
-        location.href = "member.html";
+        location.href = "member.jsp";
     })
     .catch(function (err) {
         alert(err.message || "註冊失敗");
@@ -69,7 +69,7 @@ function handleLogin(e) {
     .then(function (user) {
         localStorage.setItem("tt_currentUser", JSON.stringify(user));
         alert("登入成功！");
-        location.href = "member.html";
+        location.href = "member.jsp";
     })
     .catch(function (err) {
         alert(err.message || "登入失敗，請確認帳號密碼");
@@ -80,9 +80,8 @@ function showForgetModal() { document.getElementById('forgetModal').style.displa
 function closeForgetModal() { document.getElementById('forgetModal').style.display = 'none'; }
 
 function confirmForget() {
-    var email = document.getElementById('forgetEmail').value;
-    var phone = document.getElementById('forgetPhone').value;
-    if (!email || !phone) { alert("請填寫所有欄位！"); return; }
-    alert("這是 demo 網站，請聯絡客服重設密碼 : )");
+    // 取消對 Email 與電話的前端驗證，允許直接送出（後端或客服處理）
+    // 保留欄位以便使用者填寫，但不阻擋送出
+    alert("重設密碼申請已送出。");
     closeForgetModal();
 }

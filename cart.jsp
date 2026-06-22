@@ -1,5 +1,16 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
 <%@ include file="db.jsp" %>
+<%
+    // 從後端 Session 抓取登入狀態
+    String cartUserEmail = (String) session.getAttribute("memberEmail");
+
+    // 如果抓不到 Email，代表這個人沒登入
+    if (cartUserEmail == null || cartUserEmail.isEmpty()) {
+        // 用 Java 強制把他踢回 login.jsp
+        out.println("<script>alert('要先登入才能使用購物車喔！'); window.location.href='login.jsp';</script>");
+        return; // 阻止底下的網頁繼續載入
+    }
+%>
 <!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
@@ -281,7 +292,7 @@
                 <h2 style="margin-bottom:20px;">購物車</h2>
                 
                 <div id="cartItems">
-                </div>
+                    </div>
 
                 <div class="card" style="margin-top:20px; text-align:right; font-weight:bold; font-size:1.2rem;">
                     總金額 <span id="cartTotal" style="color:#FF7F50;">$0</span>
@@ -317,7 +328,7 @@
                 <input type="hidden" id="payMethodValue" value="card">
 
                 <div id="payInput" class="dynamic-field show">
-                    <input type="text" placeholder="請輸入信用卡號或轉帳後五碼">
+                    <input type="text" id="payInputField" placeholder="請輸入信用卡號或轉帳後五碼">
                 </div>
                 <div id="payQR" class="dynamic-field" style="text-align:center;">
                     <img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=https://itouch.cycu.edu.tw/active_project/cycu1500h_01/donate/" alt="Scan to Pay">
@@ -337,7 +348,7 @@
                 <input type="hidden" id="shipMethodValue" value="delivery">
 
                 <div id="shipAddress" class="dynamic-field show">
-                    <input type="text" placeholder="請輸入宅配地址">
+                    <input type="text" id="shipAddressField" placeholder="請輸入宅配地址">
                 </div>
                 <div id="shipMap" class="dynamic-field">
                     <div id="googleMap"></div>
@@ -360,11 +371,13 @@
                     <button class="select-btn" onclick="selectOption('invGroup', this, 'company')">統編</button>
                     <button class="select-btn" onclick="selectOption('invGroup', this, 'donate')">捐贈</button>
                 </div>
-                <input type="text" placeholder="請輸入載具 / 統編 / 捐贈碼">
+                <input type="text" id="invInput" placeholder="請輸入載具 / 統編 / 捐贈碼">
             </div>
 
             <div class="form-section">
-                <div class="section-header"><span class="section-title">訂單明細</span></div>
+                <div class="section-header">
+                    <span class="section-title">訂單明細</span>
+                </div>
                 <div id="checkoutItemsList"></div>
                 <div style="border-top: 1px solid #ddd; margin-top: 10px; padding-top: 5px; display:flex; justify-content:space-between;">
                     <span>運費</span><span id="shippingFeeDisplay">$60</span>
@@ -382,14 +395,10 @@
 
     <footer>
         <div class="footer-socials">
-            <a href="https://reurl.cc/xKA8ae" target="_blank">
-                <i class="fa-brands fa-instagram"></i></a>
-            <a href="https://reurl.cc/Vmlo9A" target="_blank">
-                <i class="fa-brands fa-threads"></i></a>
-            <a href="https://reurl.cc/9ba94j" target="_blank">
-                <i class="fa-brands fa-line"></i></a>
-            <a href="mailto:service@example.com">
-                <i class="fa-solid fa-envelope"></i></a>
+            <a href="https://reurl.cc/xKA8ae" target="_blank"><i class="fa-brands fa-instagram"></i></a>
+            <a href="https://reurl.cc/Vmlo9A" target="_blank"><i class="fa-brands fa-threads"></i></a>
+            <a href="https://reurl.cc/9ba94j" target="_blank"><i class="fa-brands fa-line"></i></a>
+            <a href="mailto:service@example.com"><i class="fa-solid fa-envelope"></i></a>
         </div>
         <div class="footer-links"><a href="help.jsp">幫助中心</a> | <a href="question.jsp">常見問題</a></div>
         <p class="copyright">© COPYRIGHT 807dorm</p>
